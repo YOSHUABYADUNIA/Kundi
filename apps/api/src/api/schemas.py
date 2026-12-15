@@ -14,15 +14,15 @@ class RegisterRequest(AuthRequest):
     full_name: str = Field(min_length=2, max_length=120)
 
 
-class TokenResponse(BaseModel):
-    token: str
-    user: UserResponse
-
-
 class UserResponse(BaseModel):
     id: str
     phone: str
     full_name: str
+
+
+class TokenResponse(BaseModel):
+    token: str
+    user: UserResponse
 
 
 class MeUpdateRequest(BaseModel):

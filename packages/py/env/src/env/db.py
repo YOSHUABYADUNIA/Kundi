@@ -8,12 +8,19 @@ from env._base import BaseEnv
 
 def _to_async_url(url: str) -> str:
     if url.startswith("postgresql+asyncpg://"):
+        converted = url
+    elif url.startswith("postgresql://"):
+        converted = "postgresql+asyncpg://" + url[len("postgresql://") :]
+    elif url.startswith("postgres://"):
+        converted = "postgresql+asyncpg://" + url[len("postgres://") :]
+    else:
         return url
-    if url.startswith("postgresql://"):
-        return "postgresql+asyncpg://" + url[len("postgresql://") :]
-    if url.startswith("postgres://"):
-        return "postgresql+asyncpg://" + url[len("postgres://") :]
-    return url
+    # asyncpg reads the libpq `sslmode` DSN parameter as `ssl`, and accepts the same
+    # libpq values (`SSLMode.parse`). Hosted providers such as Neon hand out `?sslmode=require`.
+    if "?" in converted:
+        base, query = converted.split("?", 1)
+        converted = f"{base}?{query.replace('sslmode=', 'ssl=')}"
+    return converted
 
 
 class Env(BaseEnv):

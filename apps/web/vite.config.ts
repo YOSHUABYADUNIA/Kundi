@@ -142,6 +142,9 @@ export default defineConfig(async ({ mode }) => ({
       // to a browser that accepts them: `node .output/server/index.mjs` compresses nothing on the
       // fly, so without them a page's JS and CSS cross the wire uncompressed.
       compressPublicAssets: { brotli: true, gzip: true },
+      // On Vercel, Nitro's own adapter produces the deployment output; the Studio image keeps
+      // serving the node-server build (`node .output/server/index.mjs`).
+      preset: process.env.VERCEL ? "vercel" : undefined,
     }),
     viteReact({ compiler: true }),
     ...(await contributedPlugins()),
