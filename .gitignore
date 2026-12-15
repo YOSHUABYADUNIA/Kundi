@@ -66,6 +66,7 @@ coverage.xml
 .cache
 /tmp/
 /temp/
+.vercel
 
 # ./ingest is not ignored: it is the corpus Compose mirrors into the bucket, so it is committed.
 
