@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "pip install -r requirements.txt",
-  "buildCommand": "cd packages/py/db && alembic -c alembic.ini upgrade head",
+  "buildCommand": "python3 -m venv /tmp/kundi-venv && /tmp/kundi-venv/bin/pip install --quiet -r requirements.txt && cd packages/py/db && /tmp/kundi-venv/bin/alembic -c alembic.ini upgrade head",
   "functions": {
     "api/index.py": {
       "maxDuration": 30
